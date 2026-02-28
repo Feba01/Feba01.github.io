@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex Morgan — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --surface2: #faf9f6;
+    --text: #1c1c1a;
+    --muted: #7a7870;
+    --faint: #b5b3ac;
+    --accent: #c0622a;
+    --accent-bg: #fdf0e8;
+    --border: #e6e4de;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Outfit', system-ui, sans-serif;
+    --card-radius: 12px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.05);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.6; font-weight: 300; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 3rem; height: 56px;
+    background: rgba(245,244,240,0.88); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-wordmark { font-family: var(--serif); font-size: 1.1rem; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
+  .nav-links { display: flex; gap: 0.25rem; list-style: none; }
+  .nav-links a {
+    padding: 0.4rem 0.875rem; border-radius: 6px;
+    text-decoration: none; color: var(--muted); font-size: 0.875rem; font-weight: 400;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-links a:hover, .nav-links a.active { background: var(--surface); color: var(--text); }
+  .nav-theme {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--surface);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; transition: background 0.15s;
+  }
+  .nav-theme:hover { background: var(--accent-bg); }
+
+  /* LAYOUT */
+  .page { max-width: 860px; margin: 0 auto; padding: 88px 2rem 4rem; display: flex; flex-direction: column; gap: 1.5rem; }
+
+  /* HERO */
+  .hero { background: var(--surface); border-radius: var(--card-radius); box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--border); }
+  .hero-top {
+    padding: 3rem 3rem 2rem;
+    border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: start;
+  }
+  .hero-eyebrow { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
+  .hero-name { font-family: var(--serif); font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.08; letter-spacing: -0.025em; color: var(--text); margin-bottom: 0.75rem; }
+  .hero-name em { font-style: italic; color: var(--accent); }
+  .hero-tagline { font-size: 1.05rem; color: var(--muted); font-weight: 300; max-width: 46ch; line-height: 1.65; }
+  .hero-badge { background: var(--accent-bg); border: 1px solid #f0cbb0; border-radius: 8px; padding: 0.875rem 1.125rem; text-align: center; white-space: nowrap; flex-shrink: 0; }
+  .hero-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; display: inline-block; margin-right: 0.4rem; animation: blink 2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+  .hero-badge-text { font-size: 0.8rem; color: var(--accent); font-weight: 500; }
+  .hero-badge-sub { font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; }
+  .hero-bottom { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .hero-meta-item { padding: 1.25rem 1.75rem; border-right: 1px solid var(--border); }
+  .hero-meta-item:last-child { border-right: none; }
+  .hero-meta-label { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); font-weight: 600; margin-bottom: 0.3rem; }
+  .hero-meta-value { font-size: 0.875rem; color: var(--text); font-weight: 400; line-height: 1.4; }
+
+  /* CARDS */
+  .card {
+    background: var(--surface); border-radius: var(--card-radius);
+    box-shadow: var(--shadow); border: 1px solid var(--border); overflow: hidden;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .card.visible { opacity: 1; transform: translateY(0); }
+  .card-header { padding: 1.75rem 2.5rem 0; display: flex; align-items: baseline; gap: 1rem; }
+  .card-title { font-family: var(--serif); font-size: 1.5rem; letter-spacing: -0.015em; color: var(--text); }
+  .card-count { font-size: 0.75rem; color: var(--faint); font-weight: 400; }
+  .card-body { padding: 1.5rem 2.5rem 2rem; }
+
+  /* ABOUT */
+  .about-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+  .about-para { font-size: 0.95rem; color: var(--muted); line-height: 1.8; font-weight: 300; }
+  .about-para + .about-para { margin-top: 1rem; }
+  .about-highlights { display: flex; flex-direction: column; gap: 0.75rem; }
+  .highlight { display: flex; gap: 1rem; align-items: flex-start; padding: 0.875rem 1rem; background: var(--surface2); border-radius: 8px; border: 1px solid var(--border); transition: border-color 0.2s; }
+  .highlight:hover { border-color: var(--accent); }
+  .highlight-icon { font-size: 1rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .highlight-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--faint); font-weight: 600; }
+  .highlight-value { font-size: 0.875rem; color: var(--text); font-weight: 400; margin-top: 0.1rem; }
+  .interests-bar { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .interests-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--faint); font-weight: 600; white-space: nowrap; }
+  .interest-chip { background: var(--accent-bg); border: 1px solid #f0cbb0; border-radius: 20px; padding: 0.3rem 0.85rem; font-size: 0.8rem; color: var(--accent); font-weight: 500; }
+
+  /* SKILLS */
+  .skills-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag { padding: 0.4rem 0.9rem; border-radius: 6px; background: var(--surface2); border: 1px solid var(--border); font-size: 0.825rem; color: var(--text); font-weight: 400; cursor: default; transition: background 0.15s, border-color 0.15s, color 0.15s; }
+  .skill-tag:hover { background: var(--accent-bg); border-color: #f0cbb0; color: var(--accent); }
+
+  /* TIMELINE */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .tl-item { display: grid; grid-template-columns: 108px 1fr; gap: 0 1.5rem; position: relative; padding-bottom: 2.5rem; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before { content: ''; position: absolute; left: 108px; top: 8px; bottom: 0; width: 1px; background: var(--border); margin-left: 0.9rem; }
+  .tl-item:last-child::before { display: none; }
+  .tl-year { font-size: 0.775rem; color: var(--faint); font-weight: 400; padding-top: 0.1rem; text-align: right; line-height: 1.5; }
+  .tl-content { padding-left: 1.75rem; position: relative; }
+  .tl-content::before { content: ''; position: absolute; left: 0; top: 0.4rem; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--border); transition: border-color 0.2s, background 0.2s; }
+  .tl-item:hover .tl-content::before { border-color: var(--accent); background: var(--accent); }
+  .tl-role { font-weight: 600; font-size: 1rem; color: var(--text); margin-bottom: 0.15rem; }
+  .tl-company { font-size: 0.85rem; color: var(--accent); font-weight: 400; margin-bottom: 0.75rem; }
+  .tl-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+  .tl-bullets li { font-size: 0.875rem; color: var(--muted); line-height: 1.6; font-weight: 300; padding-left: 1rem; position: relative; }
+  .tl-bullets li::before { content: '–'; position: absolute; left: 0; color: var(--faint); }
+
+  /* CERTIFICATIONS */
+  .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+  .cert-card { padding: 1.1rem 1.25rem; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; transition: border-color 0.2s, transform 0.2s; }
+  .cert-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .cert-name { font-size: 0.875rem; font-weight: 500; color: var(--text); line-height: 1.4; }
+  .cert-issuer { font-size: 0.775rem; color: var(--faint); margin-top: 0.25rem; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .project-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; display: flex; flex-direction: column; transition: border-color 0.2s, transform 0.2s; }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .project-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+  .project-lang { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--faint); font-weight: 600; }
+  .project-stars { font-size: 0.78rem; color: var(--muted); }
+  .project-name { font-family: var(--serif); font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--text); }
+  .project-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; flex: 1; font-weight: 300; margin-bottom: 1rem; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1rem; }
+  .ptag { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 0.2rem 0.55rem; font-size: 0.72rem; color: var(--muted); font-weight: 400; }
+  .project-link { font-size: 0.8rem; color: var(--accent); text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 0.3rem; transition: gap 0.15s; align-self: flex-start; }
+  .project-link:hover { gap: 0.55rem; }
+  .github-banner { margin-top: 1rem; padding: 1.5rem 1.75rem; background: var(--accent-bg); border: 1px dashed #f0cbb0; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .github-banner p { font-size: 0.9rem; color: var(--muted); }
+  .github-banner a { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.25rem; background: var(--accent); color: #fff; border-radius: 6px; text-decoration: none; font-size: 0.825rem; font-weight: 500; white-space: nowrap; transition: background 0.15s; }
+  .github-banner a:hover { background: #a8521f; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .contact-link { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.25rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface2); text-decoration: none; color: var(--text); transition: border-color 0.2s, transform 0.2s; }
+  .contact-link:hover { border-color: var(--accent); transform: translateX(3px); }
+  .contact-icon { width: 2.25rem; height: 2.25rem; background: var(--accent-bg); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .contact-link-name { font-size: 0.875rem; font-weight: 500; }
+  .contact-link-val { font-size: 0.775rem; color: var(--muted); margin-top: 0.1rem; }
+
+  footer { text-align: center; padding: 2rem; font-size: 0.775rem; color: var(--faint); border-top: 1px solid var(--border); }
+
+  @media (max-width: 760px) {
+    nav { padding: 0 1.25rem; }
+    .page { padding: 72px 1rem 3rem; gap: 1rem; }
+    .hero-top { grid-template-columns: 1fr; }
+    .hero-bottom { grid-template-columns: 1fr 1fr; }
+    .hero-meta-item:nth-child(odd):last-child, .hero-meta-item:nth-child(2) { border-right: none; }
+    .about-intro, .cert-grid, .projects-grid, .contact-grid { grid-template-columns: 1fr; }
+    .card-header, .card-body { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .tl-item { grid-template-columns: 72px 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-wordmark">Alex Morgan</a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about" class="active">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-theme" onclick="toggleTheme()" title="Toggle theme">☀</button>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero" id="hero-card" style="opacity:0;transform:translateY(16px);transition:opacity 0.55s,transform 0.55s;">
+    <div class="hero-top">
+      <div>
+        <p class="hero-eyebrow">Full-Stack Developer · Open to Work</p>
+        <h1 class="hero-name">Alex <em>Morgan</em></h1>
+        <p class="hero-tagline">I build thoughtful, scalable software — from backend APIs to polished interfaces. I care deeply about clean architecture, great developer experience, and products people actually love.</p>
+      </div>
+      <div class="hero-badge">
+        <div><span class="hero-badge-dot"></span><span class="hero-badge-text">Available</span></div>
+        <div class="hero-badge-sub">Remote / Hybrid</div>
+      </div>
+    </div>
+    <div class="hero-bottom">
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Email</div>
+        <div class="hero-meta-value">alex@example.com</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Location</div>
+        <div class="hero-meta-value">San Francisco — open to relocation</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Employment</div>
+        <div class="hero-meta-value">Open to opportunities</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Languages</div>
+        <div class="hero-meta-value">English, Spanish</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="card" id="about">
+    <div class="card-header"><h2 class="card-title">About Me</h2></div>
+    <div class="card-body">
+      <div class="about-intro">
+        <div>
+          <p class="about-para">With over 5 years of experience across full-stack engineering, I specialise in building reliable, well-documented systems that teams actually enjoy working in.</p>
+          <p class="about-para">My work spans backend architecture, frontend UX, and everything in between. I care deeply about clean APIs, readable code, and the kind of technical decisions that age well.</p>
+          <p class="about-para">I've worked across early-stage startups and mid-size product teams — contributing from initial design through to production deployments.</p>
+        </div>
+        <div class="about-highlights">
+          <div class="highlight">
+            <span class="highlight-icon">📍</span>
+            <div><div class="highlight-label">Location</div><div class="highlight-value">San Francisco, CA · open to relocation</div></div>
+          </div>
+          <div class="highlight">
+            <span class="highlight-icon">⚡</span>
+            <div><div class="highlight-label">Primary Stack</div><div class="highlight-value">TypeScript · React · Node.js · PostgreSQL</div></div>
+          </div>
+          <div class="highlight">
+            <span class="highlight-icon">🌱</span>
+            <div><div class="highlight-label">Currently Learning</div><div class="highlight-value">Rust · LLM Engineering</div></div>
+          </div>
+          <div class="highlight">
+            <span class="highlight-icon">🎓</span>
+            <div><div class="highlight-label">Education</div><div class="highlight-value">B.Sc. Computer Science, UC Berkeley</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="interests-bar">
+        <span class="interests-label">Interests</span>
+        <span class="interest-chip">⚽ Football</span>
+        <span class="interest-chip">🏸 Badminton</span>
+        <span class="interest-chip">🤿 Scuba Diving</span>
+        <span class="interest-chip">📖 Technical Writing</span>
+        <span class="interest-chip">🌊 Marine Life</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="card">
+    <div class="card-header"><h2 class="card-title">Skills</h2></div>
+    <div class="card-body">
+      <div class="skills-cloud">
+        <span class="skill-tag">TypeScript</span><span class="skill-tag">React</span><span class="skill-tag">Next.js</span>
+        <span class="skill-tag">Node.js</span><span class="skill-tag">Python</span><span class="skill-tag">FastAPI</span>
+        <span class="skill-tag">PostgreSQL</span><span class="skill-tag">MongoDB</span><span class="skill-tag">Redis</span>
+        <span class="skill-tag">GraphQL</span><span class="skill-tag">REST APIs</span><span class="skill-tag">AWS</span>
+        <span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span><span class="skill-tag">Terraform</span>
+        <span class="skill-tag">CI/CD</span><span class="skill-tag">Jest</span><span class="skill-tag">Cypress</span>
+        <span class="skill-tag">Tailwind CSS</span><span class="skill-tag">GitHub Actions</span><span class="skill-tag">Prisma</span>
+        <span class="skill-tag">Redux</span><span class="skill-tag">WebSockets</span><span class="skill-tag">Linux</span>
+        <span class="skill-tag">Figma</span><span class="skill-tag">Agile / Scrum</span><span class="skill-tag">TDD</span><span class="skill-tag">System Design</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="card">
+    <div class="card-header"><h2 class="card-title">Professional Experience</h2><span class="card-count">3 roles</span></div>
+    <div class="card-body">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">Jan 2023<br>Present</div>
+          <div class="tl-content">
+            <div class="tl-role">Senior Software Engineer</div>
+            <div class="tl-company">Acme Corp · San Francisco, CA</div>
+            <ul class="tl-bullets">
+              <li>Led a team of 4 engineers to rebuild the core product dashboard with React and TypeScript, reducing page load time by 60%.</li>
+              <li>Designed and implemented a real-time notification system using WebSockets, serving 200k+ active users.</li>
+              <li>Established frontend testing standards with Vitest and Testing Library, bringing coverage from 12% to 78%.</li>
+              <li>Collaborated with product and design on a new onboarding flow that improved activation rate by 35%.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">Mar 2021<br>Dec 2022</div>
+          <div class="tl-content">
+            <div class="tl-role">Software Engineer</div>
+            <div class="tl-company">Bright Labs · Remote</div>
+            <ul class="tl-bullets">
+              <li>Developed scalable REST APIs with Node.js and PostgreSQL for a B2B SaaS platform handling 5M+ requests/day.</li>
+              <li>Introduced end-to-end testing with Cypress, cutting regression bugs in production by 40%.</li>
+              <li>Mentored two junior engineers and led weekly code review sessions to improve overall code quality.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">Jun 2019<br>Feb 2021</div>
+          <div class="tl-content">
+            <div class="tl-role">Junior Full-Stack Developer</div>
+            <div class="tl-company">StartupXYZ · New York, NY</div>
+            <ul class="tl-bullets">
+              <li>Built and maintained key product features across the full stack using React and Django.</li>
+              <li>Contributed to the migration of a monolithic app to a microservices architecture on AWS.</li>
+              <li>Automated deployment pipelines with GitHub Actions, reducing release time from hours to minutes.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="card" id="education">
+    <div class="card-header"><h2 class="card-title">Education</h2></div>
+    <div class="card-body">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">2015 – 2019</div>
+          <div class="tl-content">
+            <div class="tl-role">B.Sc. in Computer Science</div>
+            <div class="tl-company">University of California, Berkeley · CA, USA</div>
+            <ul class="tl-bullets">
+              <li>Graduated with a GPA of 3.8 / 4.0. Minor in Mathematics.</li>
+              <li>Coursework in algorithms, distributed systems, databases, and machine learning.</li>
+              <li>Capstone project: built a real-time collaborative code editor used by 300+ students.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATIONS -->
+  <div class="card">
+    <div class="card-header"><h2 class="card-title">Certifications</h2></div>
+    <div class="card-body">
+      <div class="cert-grid">
+        <div class="cert-card">
+          <div class="cert-name">AWS Certified Solutions Architect – Associate</div>
+          <div class="cert-issuer">Amazon Web Services · 2023</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-name">Certified Kubernetes Application Developer (CKAD)</div>
+          <div class="cert-issuer">Cloud Native Computing Foundation · 2022</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-name">Meta Front-End Developer Professional Certificate</div>
+          <div class="cert-issuer">Meta via Coursera · 2021</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-name">Google Professional Data Engineer</div>
+          <div class="cert-issuer">Google Cloud · 2021</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="card" id="projects">
+    <div class="card-header"><h2 class="card-title">Projects</h2><span class="card-count">pinned</span></div>
+    <div class="card-body">
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-top"><span class="project-lang">TypeScript</span><span class="project-stars">★ 248</span></div>
+          <div class="project-name">DevFlow</div>
+          <div class="project-desc">A developer productivity toolkit with smart task management, GitHub integration, and time tracking. Built for engineering teams.</div>
+          <div class="project-tags"><span class="ptag">React</span><span class="ptag">Node.js</span><span class="ptag">PostgreSQL</span><span class="ptag">WebSockets</span></div>
+          <a href="https://github.com/alexmorgan/devflow" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+        <div class="project-card">
+          <div class="project-top"><span class="project-lang">Python</span><span class="project-stars">★ 182</span></div>
+          <div class="project-name">ChartMind</div>
+          <div class="project-desc">AI-powered data visualisation. Feed it a CSV, ask questions in natural language, get interactive charts instantly.</div>
+          <div class="project-tags"><span class="ptag">FastAPI</span><span class="ptag">OpenAI</span><span class="ptag">D3.js</span></div>
+          <a href="https://github.com/alexmorgan/chartmind" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+        <div class="project-card">
+          <div class="project-top"><span class="project-lang">Rust</span><span class="project-stars">★ 94</span></div>
+          <div class="project-name">SwiftCache</div>
+          <div class="project-desc">High-performance in-memory caching library in Rust with an ergonomic API and LRU eviction. Zero dependencies.</div>
+          <div class="project-tags"><span class="ptag">Rust</span><span class="ptag">Systems</span><span class="ptag">Open Source</span></div>
+          <a href="https://github.com/alexmorgan/swiftcache" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+        <div class="project-card">
+          <div class="project-top"><span class="project-lang">JavaScript</span><span class="project-stars">★ 67</span></div>
+          <div class="project-name">FormKit</div>
+          <div class="project-desc">Zero-dependency React form library with schema-driven validation, accessible by default, and &lt;3kb gzipped.</div>
+          <div class="project-tags"><span class="ptag">React</span><span class="ptag">TypeScript</span><span class="ptag">A11y</span></div>
+          <a href="https://github.com/alexmorgan/formkit" target="_blank" class="project-link">View on GitHub →</a>
+        </div>
+      </div>
+      <div class="github-banner">
+        <p>More projects and open-source contributions live on GitHub.</p>
+        <a href="https://github.com/alexmorgan" target="_blank">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          View Full Portfolio
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="card" id="contact">
+    <div class="card-header"><h2 class="card-title">Get in Touch</h2></div>
+    <div class="card-body">
+      <p style="font-size:0.925rem;color:var(--muted);margin-bottom:1.5rem;font-weight:300;max-width:52ch;line-height:1.7;">I'm currently open to full-time roles, contract work, and interesting collaborations. I usually respond within 24 hours.</p>
+      <div class="contact-grid">
+        <a href="mailto:alex@example.com" class="contact-link">
+          <div class="contact-icon">✉️</div>
+          <div><div class="contact-link-name">Email</div><div class="contact-link-val">alex@example.com</div></div>
+        </a>
+        <a href="https://github.com/alexmorgan" target="_blank" class="contact-link">
+          <div class="contact-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </div>
+          <div><div class="contact-link-name">GitHub</div><div class="contact-link-val">github.com/alexmorgan</div></div>
+        </a>
+        <a href="https://linkedin.com/in/alexmorgan" target="_blank" class="contact-link">
+          <div class="contact-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <div><div class="contact-link-name">LinkedIn</div><div class="contact-link-val">linkedin.com/in/alexmorgan</div></div>
+        </a>
+        <a href="/resume.pdf" class="contact-link">
+          <div class="contact-icon">📄</div>
+          <div><div class="contact-link-name">Resume / CV</div><div class="contact-link-val">Download PDF</div></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>Designed & built by Alex Morgan · 2025</footer>
+
+<script>
+  // Hero entrance
+  window.addEventListener('load', () => {
+    const h = document.getElementById('hero-card');
+    setTimeout(() => { h.style.opacity = '1'; h.style.transform = 'translateY(0)'; }, 80);
+  });
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.card').forEach(c => io.observe(c));
+
+  // Skill stagger
+  document.querySelectorAll('.skill-tag').forEach((el, i) => { el.style.transitionDelay = `${i * 0.015}s`; });
+
+  // Dark mode
+  let dark = false;
+  function toggleTheme() {
+    dark = !dark;
+    document.querySelector('.nav-theme').textContent = dark ? '🌙' : '☀';
+    const r = document.documentElement;
+    if (dark) {
+      r.style.setProperty('--bg','#141413'); r.style.setProperty('--surface','#1e1e1c');
+      r.style.setProperty('--surface2','#252523'); r.style.setProperty('--text','#f0ede6');
+      r.style.setProperty('--muted','#9a9790'); r.style.setProperty('--faint','#5a5852');
+      r.style.setProperty('--border','#2e2e2b'); r.style.setProperty('--accent-bg','#2a1a0e');
+    } else {
+      r.style.setProperty('--bg','#f5f4f0'); r.style.setProperty('--surface','#ffffff');
+      r.style.setProperty('--surface2','#faf9f6'); r.style.setProperty('--text','#1c1c1a');
+      r.style.setProperty('--muted','#7a7870'); r.style.setProperty('--faint','#b5b3ac');
+      r.style.setProperty('--border','#e6e4de'); r.style.setProperty('--accent-bg','#fdf0e8');
+    }
+  }
+
+  // Active nav
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    ['about','projects','contact'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 80) cur = id;
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+  });
+</script>
+</body>
+</html>
